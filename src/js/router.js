@@ -339,6 +339,7 @@ async function router() {
 
         app.innerHTML = `
             <div class="error-page">
+                <img src="/Arcade-Website/assets/error.png">
                 <h1>Something went wrong.</h1>
                 <p>Unable to load this page.</p>
                 <a href="${BASE_PATH}" data-spa>
