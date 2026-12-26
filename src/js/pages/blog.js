@@ -160,7 +160,7 @@ function createPostCard(post) {
                 </div>
 
                 <span class="blog-card-link">
-                    READ ARTICLE
+                    READ
                 </span>
 
             </div>

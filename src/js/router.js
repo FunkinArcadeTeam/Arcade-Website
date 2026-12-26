@@ -203,7 +203,7 @@ async function loadPageScript(script, pageID, context = {}) {
     if (!script) return;
 
     const moduleURL = new URL(
-        `./pages/${script}`,
+        `./pages/${script}?v=1`,
         import.meta.url
     );
 
@@ -285,7 +285,7 @@ async function router() {
         updateMetadata(page);
 
         const PAGE_URL = IS_PRODUCTION
-            ? `${BASE_PATH}pages/${page.html}`
+            ? `${BASE_PATH}pages/${page.html}?v=1`
             : `/src/pages/${page.html}`;
 
         const response = await fetch(PAGE_URL);
