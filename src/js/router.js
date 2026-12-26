@@ -211,8 +211,8 @@ async function loadPageScript(script, pageID, context = {}) {
     if (!script) return;
 
     const moduleURL = IS_PRODUCTION
-        ? `${BASE_PATH}pages/${script}?v=${ASSET_VERSION}`
-        : `/src/pages/${script}?v=${ASSET_VERSION}`;
+        ? `${BASE_PATH}js/pages/${script}?v=${ASSET_VERSION}`
+        : `/src/js/pages/${script}?v=${ASSET_VERSION}`;
 
     const pageModule = await import(moduleURL);
 
