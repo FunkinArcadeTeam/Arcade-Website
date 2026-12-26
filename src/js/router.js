@@ -10,13 +10,21 @@ const BASE_PATH = IS_PRODUCTION
     ? "/Arcade-Website/"
     : "/";
 
+const BUILD_VERSION =
+    document.documentElement.dataset.buildVersion;
+
+const ASSET_VERSION =
+    BUILD_VERSION && !BUILD_VERSION.includes("__")
+        ? BUILD_VERSION
+        : "dev";
+
 const PAGES_URL = IS_PRODUCTION
-    ? `${BASE_PATH}data/pages.json`
-    : "/src/data/pages.json";
+    ? `${BASE_PATH}data/pages.json?v=${ASSET_VERSION}`
+    : `/src/data/pages.json?v=${ASSET_VERSION}`;
 
 const POSTS_URL = IS_PRODUCTION
-    ? `${BASE_PATH}data/posts.json`
-    : "/src/data/posts.generated.json";
+    ? `${BASE_PATH}data/posts.json?v=${ASSET_VERSION}`
+    : `/src/data/posts.generated.json?v=${ASSET_VERSION}`;
 
 // ==========================================
 // ELEMENTS
@@ -202,12 +210,11 @@ function updateMetadata(page) {
 async function loadPageScript(script, pageID, context = {}) {
     if (!script) return;
 
-    const moduleURL = new URL(
-        `./pages/${script}?v=1`,
-        import.meta.url
-    );
+    const moduleURL = IS_PRODUCTION
+        ? `${BASE_PATH}pages/${script}?v=${ASSET_VERSION}`
+        : `/src/pages/${script}?v=${ASSET_VERSION}`;
 
-    const pageModule = await import(moduleURL.href);
+    const pageModule = await import(moduleURL);
 
     const pageFunction =
         pageModule.default ??
@@ -285,8 +292,8 @@ async function router() {
         updateMetadata(page);
 
         const PAGE_URL = IS_PRODUCTION
-            ? `${BASE_PATH}pages/${page.html}?v=1`
-            : `/src/pages/${page.html}`;
+            ? `${BASE_PATH}pages/${page.html}?v=${ASSET_VERSION}`
+            : `/src/pages/${page.html}?v=${ASSET_VERSION}`;
 
         const response = await fetch(PAGE_URL);
 

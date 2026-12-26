@@ -30,6 +30,13 @@ const INDEX_FILE = path.join(ROOT, "index.html");
 const ARTICLE_SUFFIX = " | Friday Night Funkin’ ARCADE Blog";
 
 // ==========================================
+// BUILD VERSION
+// ==========================================
+
+// A new version is generated on every build.
+const BUILD_VERSION = Date.now().toString(36);
+
+// ==========================================
 // UTILITIES
 // ==========================================
 
@@ -168,6 +175,12 @@ function generateHTML(template, page, appContent = "") {
     let html = template.replace(
         /<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/,
         seo
+    );
+
+    // Replace the build version placeholder.
+    html = html.replaceAll(
+        "__BUILD_VERSION__",
+        BUILD_VERSION
     );
 
     html = html.replace(
@@ -422,7 +435,7 @@ function renderArticle(post) {
 
                 <div class="article-content blog-content">
                     ${post.html}
-                    <p><a href="/blog/" data-spa>Back to the blog</a></p>
+                    <p><a href="/Arcade-Website/blog/" data-spa>Back to the blog</a></p>
                 </div>
 
             </article>
@@ -756,6 +769,8 @@ async function generate() {
     console.log(" FUNKIN' ARCADE WEBSITE BUILDER");
     console.log("================================\n");
 
+    console.log(`Build version: ${BUILD_VERSION}`);
+
     const pages = JSON.parse(
         await fs.readFile(PAGES_FILE, "utf8")
     );
@@ -806,6 +821,7 @@ async function generate() {
     console.log(" BUILD COMPLETED!");
     console.log("================================");
     console.log(`\nArticles generated: ${posts.length}`);
+    console.log(`Build version: ${BUILD_VERSION}`);
     console.log("Output directory: dist/\n");
 }
 

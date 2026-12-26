@@ -103,7 +103,7 @@ function createFeaturedPost(post) {
 
                 <div class="blog-featured-footer">
                     <span>${escapeHTML(post.author)}</span>
-                    <span class="blog-read-more">READ ARTICLE</span>
+                    <span class="blog-read-more">READ</span>
                 </div>
 
             </div>
