@@ -1,0 +1,51 @@
+{
+    "home": {
+        "path": "/",
+        "html": "home.html",
+        "script": "home.js",
+        "title": "Friday Night Funkin’ ARCADE",
+        "description": "The coolest multiplayer mod for this damn game (respectfully.)",
+        "ogType": "website",
+        "image": "/favicon/embedimg.webp"
+    },
+
+    "play": {
+        "path": "/play/",
+        "html": "play.html",
+        "script": null,
+        "title": "Play in Web | Friday Night Funkin’ ARCADE",
+        "description": "Play Friday Night Funkin’ ARCADE directly in your browser.",
+        "ogType": "website",
+        "image": "/favicon/embedimg.webp"
+    },
+
+    "download": {
+        "path": "/download/",
+        "html": "download.html",
+        "script": "download.js",
+        "title": "Download | Friday Night Funkin’ ARCADE",
+        "description": "Download Friday Night Funkin’ ARCADE.",
+        "ogType": "website",
+        "image": "/favicon/embedimg.webp"
+    },
+
+    "blog": {
+        "path": "/blog/",
+        "html": "blog.html",
+        "script": "blog.js",
+        "title": "Blog | Friday Night Funkin’ ARCADE",
+        "description": "News, updates and articles from Funkin’ Arcade Team.",
+        "ogType": "website",
+        "image": "/favicon/embedimg.webp"
+    },
+
+    "404": {
+        "path": "/404.html",
+        "html": "404.html",
+        "script": null,
+        "title": "404 | Friday Night Funkin’ ARCADE",
+        "description": "The page you are looking for could not be found.",
+        "ogType": "website",
+        "image": "/favicon/embedimg.webp"
+    }
+}

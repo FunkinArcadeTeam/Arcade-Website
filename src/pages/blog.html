@@ -1,0 +1,91 @@
+<style>.nav-links a:nth-child(3) {color:var(--yellow)}</style>
+<section class="blog-hero">
+
+    <div class="blog-hero-video">
+        <video
+            controls
+            playsinline
+            preload="metadata"
+            src="/src/assets/week8teaser.mov"
+        >
+            Your browser does not support HTML video.
+        </video>
+    </div>
+
+    <a class="blog-hero-download" href="/download/" data-spa>
+        <span>DOWNLOAD</span>
+        <small>All platforms</small>
+    </a>
+
+    <div class="blog-hero-description">
+
+        <p class="blog-hero-quote">
+            "IT'S JUST PLUG N PLAY!"
+            <span>
+                - PLAYSTATION
+                <br>
+                MAGAZINE NOVEMBER 2000 ISSUE
+            </span>
+        </p>
+
+        <p>
+            The Newgrounds classic with 200+ million players
+            has finally been adapted to robust online multiplayer.
+        </p>
+
+        <p>
+            Developed by THE FUNKIN' ARCADE TEAM.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="blog-page">
+
+    <header class="blog-header">
+        <div class="blog-header-title">
+            <h1>BLOGS</h1>
+            <p>News, updates and development from the Funkin' Arcade Team.</p>
+        </div>
+    </header>
+
+    <section class="blog-featured-section" id="blog-featured">
+        <div class="blog-section-heading">
+            <h2>LATEST POST</h2>
+        </div>
+
+        <div class="blog-featured" id="blog-featured-content">
+            <p class="blog-loading">Loading latest post...</p>
+        </div>
+    </section>
+
+    <section class="blog-list-section">
+
+        <div class="blog-section-heading">
+            <h2>ALL POSTS</h2>
+        </div>
+
+        <nav class="blog-categories" id="blog-categories" aria-label="Filter posts by category">
+            <button class="blog-category active" type="button" data-category="all">
+                ALL
+            </button>
+        </nav>
+
+        <div class="blog-grid" id="blog-grid">
+            <p class="blog-loading">Loading posts...</p>
+        </div>
+
+        <div class="blog-load-more-wrapper" id="blog-load-more-wrapper">
+            <button class="blog-load-more" id="blog-load-more" type="button">
+                <span>LOAD MORE</span>
+            </button>
+        </div>
+
+        <p class="blog-empty" id="blog-empty" hidden>
+            No posts found in this category.
+        </p>
+
+    </section>
+
+</section>
