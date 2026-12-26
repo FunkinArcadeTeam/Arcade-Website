@@ -7,15 +7,15 @@ export function homeJS() {
 
     const carouselImages = [
         {
-        src: '/src/assets/placeholder-01.png',
+        src: '/Arcade-Website/assets/placeholder-01.png',
         alt: 'Sofa mode'
         },
         {
-        src: '/src/assets/placeholder-02.png',
+        src: '/Arcade-Website/assets/placeholder-02.png',
         alt: 'Arcade lobby'
         },
         {
-        src: '/src/assets/placeholder-03.png',
+        src: '/Arcade-Website/assets/placeholder-03.png',
         alt: 'Money selection'
         }
     ];

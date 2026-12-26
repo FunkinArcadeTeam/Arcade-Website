@@ -693,7 +693,7 @@ h2 {
   border: none;
   border-radius: 50%;
   color: white;
-  background: url(/src/assets/close_button.svg);
+  background: url(../assets/close_button.svg);
   background-size: contain;
   background-repeat: no-repeat;
   font: 32px Arial;
