@@ -1,3 +1,7 @@
+// ========================================
+// HEADER BGR
+// ========================================
+
 const canvas = document.querySelector("#nav-pattern");
 const ctx = canvas.getContext("2d");
 
@@ -57,3 +61,175 @@ document.fonts.ready.then(() => {
   window.addEventListener("resize", resizeCanvas);
   requestAnimationFrame(animate);
 });
+
+// ========================================
+// MOBILE HAMBURGER MENU
+// ========================================
+
+function initMobileMenu() {
+
+    const menuButton = document.querySelector('.mobile-menu-toggle');
+    const menuIcon = menuButton?.querySelector('.mobile-menu-icon');
+
+    const navigation = document.querySelector('#main-navigation');
+
+    if (!menuButton || !menuIcon || !navigation) return;
+
+
+    // ========================================
+    // ICONS
+    // ========================================
+
+    const hamburgerIcon = new URL(
+        'src/assets/hamburger_icon.svg',
+        document.baseURI
+    ).href;
+
+    const closeIcon = new URL(
+        'src/assets/hamburger_icon_X.svg',
+        document.baseURI
+    ).href;
+
+
+    // ========================================
+    // MENU STATE
+    // ========================================
+
+    let isOpen = false;
+
+
+    // ========================================
+    // OPEN / CLOSE MENU
+    // ========================================
+
+    function openMenu() {
+
+        isOpen = true;
+
+        navigation.classList.add('is-open');
+
+        menuIcon.src = closeIcon;
+
+        menuButton.setAttribute('aria-expanded', 'true');
+        menuButton.setAttribute('aria-label', 'Close navigation menu');
+
+        navigation.setAttribute('aria-hidden', 'false');
+
+    }
+
+
+    function closeMenu() {
+
+        isOpen = false;
+
+        navigation.classList.remove('is-open');
+
+        menuIcon.src = hamburgerIcon;
+
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation menu');
+
+        navigation.setAttribute('aria-hidden', 'true');
+
+    }
+
+
+    function toggleMenu() {
+
+        if (isOpen) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+
+    }
+
+
+    // ========================================
+    // BUTTON CLICK
+    // ========================================
+
+    menuButton.addEventListener('click', toggleMenu);
+
+
+    // ========================================
+    // CLOSE WHEN CLICKING A LINK
+    // ========================================
+
+    navigation.addEventListener('click', event => {
+
+        const link = event.target.closest('a');
+
+        if (link) {
+            closeMenu();
+        }
+
+    });
+
+
+    // ========================================
+    // CLOSE WHEN CLICKING OUTSIDE
+    // ========================================
+
+    document.addEventListener('click', event => {
+
+        if (!isOpen) return;
+
+        if (
+            navigation.contains(event.target) ||
+            menuButton.contains(event.target)
+        ) {
+            return;
+        }
+
+        closeMenu();
+
+    });
+
+
+    // ========================================
+    // CLOSE WITH ESCAPE
+    // ========================================
+
+    document.addEventListener('keydown', event => {
+
+        if (event.key === 'Escape' && isOpen) {
+
+            closeMenu();
+
+            menuButton.focus();
+
+        }
+
+    });
+
+
+    // ========================================
+    // RESET WHEN RESIZING
+    // ========================================
+
+    const mobileBreakpoint = window.matchMedia('(max-width: 581px)');
+
+    mobileBreakpoint.addEventListener('change', event => {
+
+        if (!event.matches) {
+            closeMenu();
+        }
+
+    });
+
+
+    // ========================================
+    // INITIALIZE
+    // ========================================
+
+    closeMenu();
+
+}
+
+
+// ========================================
+// INITIALIZE HEADER
+// ========================================
+
+initMobileMenu();

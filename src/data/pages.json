@@ -4,7 +4,7 @@
         "html": "home.html",
         "script": "home.js",
         "title": "Friday Night Funkin’ ARCADE",
-        "description": "The coolest multiplayer mod for this damn game (respectfully.)",
+        "description": "The coolest multiplayer mod for this damn game (respectfully).",
         "ogType": "website",
         "image": "/favicon/embedimg.webp"
     },
@@ -24,7 +24,7 @@
         "html": "download.html",
         "script": "download.js",
         "title": "Download | Friday Night Funkin’ ARCADE",
-        "description": "Download Friday Night Funkin’ ARCADE.",
+        "description": "Download Friday Night Funkin’ ARCADE, the coolest multiplayer mod for this damn game (respectfully).",
         "ogType": "website",
         "image": "/favicon/embedimg.webp"
     },
@@ -34,7 +34,7 @@
         "html": "blog.html",
         "script": "blog.js",
         "title": "Blog | Friday Night Funkin’ ARCADE",
-        "description": "News, updates and articles from Funkin’ Arcade Team.",
+        "description": "News and articles about Arcade development written by various Arcade Team members.",
         "ogType": "website",
         "image": "/favicon/embedimg.webp"
     },
@@ -44,7 +44,7 @@
         "html": "404.html",
         "script": null,
         "title": "404 | Friday Night Funkin’ ARCADE",
-        "description": "The page you are looking for could not be found.",
+        "description": "The coolest multiplayer mod for this damn game (respectfully).",
         "ogType": "website",
         "image": "/favicon/embedimg.webp"
     }

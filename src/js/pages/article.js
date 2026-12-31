@@ -153,7 +153,7 @@ function createArticle(post) {
 
             <div class="article-content blog-content">
                 ${post.html}
-                <p><a href="/Arcade-Website/blog/" data-spa>Back to the blog</a></p>
+                <p><a href="${window.sitePath("blog/")}" data-spa>Back to the blog</a></p>
             </div>
 
         </article>

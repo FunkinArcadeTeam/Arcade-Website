@@ -1,4 +1,3 @@
-
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -435,7 +434,7 @@ function renderArticle(post) {
 
                 <div class="article-content blog-content">
                     ${post.html}
-                    <p><a href="/Arcade-Website/blog/" data-spa>Back to the blog</a></p>
+                    <p><a href="${getPublicPath("/blog/")}" data-spa>Back to the blog</a></p>
                 </div>
 
             </article>
@@ -564,6 +563,38 @@ async function loadPosts() {
 }
 
 // ==========================================
+// REWRITE COPIED HTML FILES
+// ==========================================
+
+async function rewriteCopiedHTML(directory) {
+    const entries = await fs.readdir(directory, {
+        withFileTypes: true
+    });
+
+    for (const entry of entries) {
+        const filePath = path.join(directory, entry.name);
+
+        if (entry.isDirectory()) {
+            await rewriteCopiedHTML(filePath);
+            continue;
+        }
+
+        if (path.extname(entry.name).toLowerCase() !== ".html") {
+            continue;
+        }
+
+        const html = await fs.readFile(filePath, "utf8");
+
+        await fs.writeFile(
+            filePath,
+            rewritePublicPaths(html)
+        );
+
+        console.log(`Rewritten: ${path.relative(DIST, filePath)}`);
+    }
+}
+
+// ==========================================
 // COPY PUBLIC FILES
 // ==========================================
 
@@ -591,6 +622,16 @@ async function copyPublicFiles() {
         } catch (error) {
             if (error.code !== "ENOENT") throw error;
         }
+    }
+
+    // Rewrite root-relative paths in copied page fragments for GitHub Pages.
+    const pagesDirectory = path.join(DIST, "pages");
+
+    try {
+        await fs.access(pagesDirectory);
+        await rewriteCopiedHTML(pagesDirectory);
+    } catch (error) {
+        if (error.code !== "ENOENT") throw error;
     }
 
     await fs.mkdir(path.join(DIST, "data"), {

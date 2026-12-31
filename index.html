@@ -62,7 +62,8 @@
         <img class="site-logo" src="/src/assets/funkin-arcade-logo.png" alt="Funkin' Arcade logo">
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation">
+      <!-- NAVIGATION -->
+      <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
         <a href="/play/" data-spa>PLAY NOW</a>
         <a href="/download/" data-spa>DOWNLOAD</a>
         <a href="/blog/" data-spa>BLOG</a>
@@ -70,6 +71,16 @@
           <span class="support-icon"></span> SUPPORT US
         </a>
       </nav>
+
+        <!-- MOBILE MENU BUTTON -->
+        <div class="hamburger_menu">
+          <a class="support-icon-hamburger" href="https://x.com/FNFArcade_team" target="_blank">
+            <span class="support-icon hamburger"></span>
+          </a>
+          <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+              <img src="/src/assets/hamburger_icon.svg" class="mobile-menu-icon">
+          </button>
+        </div>
 
     </div>
   </header>
@@ -99,7 +110,7 @@
       </p>
       <p class="web-credit">Web coded by
         <a href="https://x.com/decoder404" target="_blank">
-          <img class="artist-avatar" src="/src/assets/decow.jpg" alt="ben">Decoder404
+          <img class="artist-avatar" src="/src/assets/decoder.jpg" alt="ben">Decoder404
         </a>
       <p>Funkin’ Arcade Team 2026. Not affiliated with The Funkin’ Crew Inc.</p>
     </footer>

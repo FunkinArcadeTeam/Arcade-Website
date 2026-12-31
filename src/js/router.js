@@ -1,4 +1,3 @@
-
 // ==========================================
 // CONFIGURATION
 // ==========================================
@@ -9,6 +8,35 @@ const IS_PRODUCTION =
 const BASE_PATH = IS_PRODUCTION
     ? "/Arcade-Website/"
     : "/";
+
+// ==========================================
+// GLOBAL PATH UTILITIES
+// ==========================================
+
+const ASSET_BASE_PATH = IS_PRODUCTION
+    ? BASE_PATH
+    : "/src/";
+
+function normalizePath(path = "") {
+    return String(path).replace(/^\/+/, "");
+}
+
+window.BASE_PATH = BASE_PATH;
+
+window.sitePath = (path = "") => {
+    const normalized = normalizePath(path);
+
+    return normalized
+        ? `${BASE_PATH}${normalized}`
+        : BASE_PATH;
+};
+
+window.assetPath = (path = "") => {
+    const normalized = normalizePath(path)
+        .replace(/^src\//, "");
+
+    return `${ASSET_BASE_PATH}${normalized}`;
+};
 
 const BUILD_VERSION =
     document.documentElement.dataset.buildVersion;
@@ -339,7 +367,7 @@ async function router() {
 
         app.innerHTML = `
             <div class="error-page">
-                <img src="/Arcade-Website/assets/error.png">
+                <img src="${BASE_PATH}assets/error.png">
                 <h1>Something went wrong.</h1>
                 <p>Unable to load this page.</p>
                 <a href="${BASE_PATH}" data-spa>
