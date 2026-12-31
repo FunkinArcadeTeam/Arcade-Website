@@ -81,12 +81,12 @@ function initMobileMenu() {
     // ========================================
 
     const hamburgerIcon = new URL(
-        'src/assets/hamburger_icon.svg',
+        window.assetPath('assets/hamburger_icon.svg'),
         document.baseURI
     ).href;
 
     const closeIcon = new URL(
-        'src/assets/hamburger_icon_X.svg',
+        window.assetPath('assets/hamburger_icon_X.svg'),
         document.baseURI
     ).href;
 
