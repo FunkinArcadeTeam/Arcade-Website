@@ -443,6 +443,10 @@
     padding: 25px 0;
 }
 
+.blog-empty[hidden] {
+    display: none !important;
+}
+
 .blog-error {
     color: var(--pink);
 }
