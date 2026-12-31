@@ -986,8 +986,8 @@ section.download {
 
     .site-logo {
         top: 6px;
-        left: -5px;
-        width: 95px;
+        left: -2px;
+        width: 115px;
     }
 
     .hamburger_menu {
@@ -1110,7 +1110,7 @@ section.download {
 
     .hero-video {
         width: 100%;
-        height: 70%;
+        height: 80%;
     }
 
     .hero-video::before {
